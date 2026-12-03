@@ -1,6 +1,11 @@
 # Copied by scripts/sync_things_done.py from things_done/ledger/activities/*/talks.yaml.
 # Do not edit by hand: change things_done instead, the website updates itself.
 records:
+- date: '2026-12-02'
+  title: On my way North
+  event_name: Martin Humphries retirement symposium
+  location: Manchester, United Kingdom
+  talk_kind: invited_talk
 - date: '2026-09-28'
   title: Building accessible tools for bioimage analysis
   event_name: Biocenter Finland Bioinformatics Webinar Series

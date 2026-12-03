@@ -447,6 +447,40 @@ records:
     the groundwork for applying foundation models and representation learning to microscopy data analysis.
   peer_reviewed: false
   open_access_status: green
+- doi: 10.64898/2026.11.30.770099
+  year: 2026
+  publication_date: '2026-12-02'
+  status: preprint
+  title: PP2A inhibitor proteins CIP2A and PME1 as medulloblastoma oncoproteins and therapy targets
+  authors:
+  - Shruti Bhardiya
+  - Jaakko Lehtimäki
+  - Nikhil Gupta
+  - Riikka Huhtaniemi
+  - Maria Gardberg
+  - Minna Piipponen
+  - Otto Kauko
+  - Guillaume Jacquemet
+  - Jukka Westermarck
+  - Oxana V. Denisova
+  venue: bioRxiv
+  abstract: 'Background: Medulloblastoma (MB) is the most common malignant pediatric brain cancer type
+    with no curative targeted therapies. Here, we modelled the therapeutic impact of targeting the PP2A
+    inhibitor protein CIP2A in MB. Methods: We combined database analyses, in vitro functional studies,
+    xenograft models, and mass spectrometry proteomics. Results: Analysis of public transcriptomic datasets
+    revealed that high CIP2A expression was associated with poor prognosis across MB subtypes, whereas
+    PME1, SET, and ARPP19 expression showed subtype-specific patterns. siRNA-mediated depletion of CIP2A,
+    SET, and ARPP19 impaired MB colony formation on plastic, whereas PME1 depletion affected growth only
+    under anchorage-independent conditions. PME1 knockout significantly prolonged survival in an intracranial
+    MB xenograft model. Importantly, conditional CIP2A deletion in established tumors significantly inhibited
+    tumor growth in both subcutaneous and intracranial xenograft models. Phosphoproteomics analyses revealed
+    that CIP2A loss induces broad remodeling of tumor-cell signaling, including activation of immune-associated
+    programs. Consistently, CIP2A-deficient tumors exhibited increased immune-cell infiltration in both
+    mouse and zebrafish models. Conclusions: Parallel to emerging CIP2A targeting strategies, these findings
+    provide the first direct evidence for the potential of CIP2A targeting as an MB therapy approach impacting
+    both tumor cell fitness and the tumor immune microenvironment.'
+  peer_reviewed: false
+  open_access_status: green
 - doi: 10.1083/jcb.202508155
   year: 2026
   publication_date: '2025-12-02'
