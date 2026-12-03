@@ -275,6 +275,7 @@ coauthors:
   papers: 2
   first_year: 2026
   last_year: 2026
+  country: ES
 - name: Alana R. Cowell
   papers: 2
   first_year: 2021
@@ -579,6 +580,7 @@ coauthors:
   papers: 2
   first_year: 2026
   last_year: 2026
+  country: PT
 - name: Thomas Zacharchenko
   papers: 2
   first_year: 2017
@@ -716,6 +718,7 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+  country: CA
 - name: Antoni Homs-Corbera
   papers: 1
   first_year: 2026
@@ -858,6 +861,7 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+  country: ZA
 - name: Caterina Fuster Barcelo
   papers: 1
   first_year: 2024
@@ -1084,6 +1088,7 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+  country: CA
 - name: Francesca Bottanelli
   papers: 1
   first_year: 2026
@@ -1524,6 +1529,7 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+  country: FR
 - name: Leo M. Carlin
   papers: 1
   first_year: 2026
@@ -1883,6 +1889,7 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+  country: CA
 - name: Robert G. Parton
   papers: 1
   first_year: 2021
