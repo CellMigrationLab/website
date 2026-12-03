@@ -395,6 +395,11 @@ coauthors:
   first_year: 2017
   last_year: 2024
   country: GB
+- name: Jaakko Lehtimäki
+  papers: 2
+  first_year: 2026
+  last_year: 2026
+  country: FI
 - name: Jenny C. Pessa
   papers: 2
   first_year: 2022
@@ -430,6 +435,11 @@ coauthors:
   first_year: 2024
   last_year: 2025
   country: US
+- name: Jukka Westermarck
+  papers: 2
+  first_year: 2025
+  last_year: 2026
+  country: FI
 - name: Laura Hakanpaa
   papers: 2
   first_year: 2015
@@ -485,6 +495,16 @@ coauthors:
   first_year: 2021
   last_year: 2021
   country: FI
+- name: Otto Kauko
+  papers: 2
+  first_year: 2025
+  last_year: 2026
+  country: FI
+- name: Oxana V. Denisova
+  papers: 2
+  first_year: 2025
+  last_year: 2026
+  country: FI
 - name: Pauliina Hartiala
   papers: 2
   first_year: 2022
@@ -520,6 +540,11 @@ coauthors:
   first_year: 2025
   last_year: 2025
   country: PT
+- name: Riikka Huhtaniemi
+  papers: 2
+  first_year: 2025
+  last_year: 2026
+  country: FI
 - name: Rita Carlota
   papers: 2
   first_year: 2026
@@ -1213,11 +1238,6 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
-- name: Jaakko Lehtimäki
-  papers: 1
-  first_year: 2026
-  last_year: 2026
-  country: FI
 - name: Jacco van Rheenen
   papers: 1
   first_year: 2022
@@ -1377,11 +1397,6 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
-- name: Jukka Westermarck
-  papers: 1
-  first_year: 2025
-  last_year: 2025
-  country: FI
 - name: Julian N. Selley
   papers: 1
   first_year: 2015
@@ -1582,6 +1597,10 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
+- name: Maria Gardberg
+  papers: 1
+  first_year: 2026
+  last_year: 2026
 - name: Maria Morlan-Mairal
   papers: 1
   first_year: 2015
@@ -1717,6 +1736,10 @@ coauthors:
   first_year: 2022
   last_year: 2022
   country: FR
+- name: Minna Piipponen
+  papers: 1
+  first_year: 2026
+  last_year: 2026
 - name: Mite Mijalkov
   papers: 1
   first_year: 2026
@@ -1739,6 +1762,10 @@ coauthors:
   first_year: 2015
   last_year: 2015
   country: GB
+- name: Nikhil Gupta
+  papers: 1
+  first_year: 2026
+  last_year: 2026
 - name: Niklas Z. Jäntti
   papers: 1
   first_year: 2021
@@ -1758,21 +1785,11 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
-- name: Otto Kauko
-  papers: 1
-  first_year: 2025
-  last_year: 2025
-  country: FI
 - name: Owen J. Sansom
   papers: 1
   first_year: 2024
   last_year: 2024
   country: GB
-- name: Oxana V. Denisova
-  papers: 1
-  first_year: 2025
-  last_year: 2025
-  country: FI
 - name: Pablo Alonso
   papers: 1
   first_year: 2026
@@ -1866,11 +1883,6 @@ coauthors:
   papers: 1
   first_year: 2026
   last_year: 2026
-- name: Riikka Huhtaniemi
-  papers: 1
-  first_year: 2025
-  last_year: 2025
-  country: FI
 - name: Robert G. Parton
   papers: 1
   first_year: 2021
@@ -1938,6 +1950,10 @@ coauthors:
   first_year: 2026
   last_year: 2026
   country: FI
+- name: Shruti Bhardiya
+  papers: 1
+  first_year: 2026
+  last_year: 2026
 - name: Simao Coelho
   papers: 1
   first_year: 2023
