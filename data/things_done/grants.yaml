@@ -49,12 +49,12 @@ records:
   - Chan Zuckerberg Initiative
   current: true
 - title: InFLAMES Flagship research support 2026
-  status: active
+  status: completed
   start_date: '2026-02-04'
   end_date: '2026-12-10'
   funders:
   - InFLAMES Flagship
-  current: true
+  current: false
 - title: ImmuDocs doctoral education pilot funding 2025–2027
   status: active
   start_date: '2025-01-10'
