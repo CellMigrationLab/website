@@ -225,15 +225,21 @@ def support_list(funders: list[Record], programmes: list[Record], ledger: Ledger
     name, url and logo). Strict like _presentation(): a current funder or
     programme without an entry stops the build; an entry that is no longer
     current is left out with a warning. A funder marked `hide: true` is left
-    out by choice, with the grants it alone funds."""
+    out by choice, with the grants it alone funds. A funder marked
+    `pin: true` is shown even with no current grant (owner's choice, e.g.
+    support that continues past the grant the ledger records); with current
+    grants it is shown as usual."""
     bad = [p["program"] for p in programmes if "scheme" in p and set(p["scheme"]) != {"name", "url", "logo"}]
     if bad:
         fail(f"data/site.yaml programmes: `scheme` needs exactly name, url and logo: {bad}")
     hidden = {f["funder"] for f in funders if f.get("hide")}
+    pinned = {f["funder"] for f in funders if f.get("pin")}
+    if pinned & hidden:
+        fail(f"data/site.yaml funding: {sorted(pinned & hidden)} cannot be both `pin` and `hide`")
     current = [g for g in ledger.grants if g["current"] and not set(g["funders"]) <= hidden]
     funders = [f for f in funders if not f.get("hide")]
     by_funder = {f["funder"]: f for f in _presentation(
-        "funding", funders, "funder", {n for g in current for n in g["funders"]} - hidden,
+        "funding", funders, "funder", ({n for g in current for n in g["funders"]} | pinned) - hidden,
         "things_done ledger/registries/grants.yaml")}
     by_programme = {p["program"]: p for p in _presentation(
         "programmes", programmes, "program", {g["program"] for g in current if g.get("program")},
@@ -244,7 +250,8 @@ def support_list(funders: list[Record], programmes: list[Record], ledger: Ledger
         if f["funder"] not in by_funder:
             continue
         own = [g for g in current if g["funders"] == [f["funder"]]]
-        if not own:                                    # only in shared awards: shown with them
+        in_shared = any(f["funder"] in g["funders"] for g in shared)
+        if not own and (in_shared or f["funder"] not in pinned):   # only in shared awards: shown with them
             continue
         subs = [by_programme[p] for p in dict.fromkeys(g["program"] for g in own if g.get("program"))]
         groups.append({"logos": [f], "programmes": subs, "title": None, "cofunders": []})
