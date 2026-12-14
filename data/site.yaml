@@ -88,7 +88,8 @@ affiliations:
 # support_list), naming a joint award's programme co-funders. A current funder
 # or programme without an entry stops the build; an entry that is no longer
 # current is not shown (the build warns: remove it); `hide: true` leaves out a
-# current funder by choice. No amounts are shown.
+# current funder by choice; `pin: true` lists a funder even with no current
+# grant (owner's choice). No amounts are shown.
 # Logos: official files only; a funder with `logo: null` is shown as text.
 funding:
   - funder: Research Council of Finland
@@ -116,6 +117,7 @@ funding:
     name: InFLAMES Flagship
     url: https://inflames.utu.fi/
     logo: wp-content/uploads/2023/02/inflames_logo_color.png
+    pin: true    # owner's choice: listed even after its ledger grant ended (2026-12-10)
   - funder: IMMUDOC
     name: ImmuDocs doctoral education pilot
     url: https://sites.utu.fi/tohtorikoulutuspilotti/en/immudoc/

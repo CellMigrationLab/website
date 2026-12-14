@@ -292,6 +292,21 @@ class FundingTests(unittest.TestCase):
             ledger.support_list(self.funders, [{**self.programmes[0], "scheme": {"name": "x"}}, self.programmes[1]],
                                 self.led)
 
+    def test_pinned_funder_is_shown_without_a_current_grant(self):
+        with patch("builtins.print") as warn:
+            groups = ledger.support_list(self.funders + [entry("EMBO", "funder", logo=None, pin=True)],
+                                         self.programmes, self.led)
+        self.assertEqual([f["funder"] for g in groups for f in g["logos"]], ["RCF", "EMBO", "Wellcome", "CZI"])
+        self.assertEqual(groups[1]["programmes"], [])
+        warn.assert_not_called()                     # pinned, not stale
+        pinned_cofunder = [entry("CZI", "funder", logo=None, pin=True) if f["funder"] == "CZI" else f
+                           for f in self.funders]
+        groups = ledger.support_list(pinned_cofunder, self.programmes, self.led)
+        self.assertEqual([f["funder"] for g in groups for f in g["logos"]].count("CZI"), 1)   # not listed twice
+        with self.assertRaises(SystemExit):          # pin and hide contradict each other
+            ledger.support_list(self.funders + [entry("EMBO", "funder", pin=True, hide=True)],
+                                self.programmes, self.led)
+
     def test_missing_entries_stop_the_build_and_stale_ones_are_left_out(self):
         with self.assertRaises(SystemExit):            # CZI (a co-funder) has no entry
             ledger.support_list(self.funders[:2], self.programmes, self.led)
