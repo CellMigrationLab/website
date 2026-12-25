@@ -28,9 +28,12 @@ page comes from and [MAINTAINING.md](MAINTAINING.md) for what happens automatica
 ## Before you say it is done
 
 ```bash
+python scripts/check_shared.py
+python scripts/check_licences.py
 PYTHONPATH=scripts python -m unittest discover -s tests
 python scripts/build_pages.py
 zensical build --strict
+python scripts/write_sitemap.py
 ```
 
 Look at the changed pages, also on a narrow screen. Say what you changed and what you could not verify.
