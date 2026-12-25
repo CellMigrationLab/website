@@ -43,7 +43,9 @@ jobs:
           restore-keys: thumbs-
 
       - name: Every file has an owner and a licence
-        run: python scripts/check_licences.py
+        run: |
+          python scripts/check_shared.py
+          python scripts/check_licences.py
 
       - name: Unit tests
         run: PYTHONPATH=scripts python -m unittest discover -s tests
