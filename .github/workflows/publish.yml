@@ -42,6 +42,9 @@ jobs:
           key: thumbs-${{ hashFiles('docs/wp-content/**', 'docs/assets/images/**', 'data/photos/**', 'scripts/cellmig/images.py') }}
           restore-keys: thumbs-
 
+      - name: Every file has an owner and a licence
+        run: python scripts/check_licences.py
+
       - name: Unit tests
         run: PYTHONPATH=scripts python -m unittest discover -s tests
 

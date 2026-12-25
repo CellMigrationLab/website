@@ -1,0 +1,49 @@
+# Who owns each file, and how others may use it (https://reuse.software).
+# The last part that fits a file counts. `*` fits any name in one folder, `**` also goes into folders.
+# Checked by scripts/check_licences.py. The full text of each licence is in LICENSES/.
+version = 1
+
+# The code, and everything that is not named below.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Guillaume Jacquemet"
+SPDX-License-Identifier = "MIT"
+
+# Text and records. How others may use them has not been decided.
+[[annotations]]
+path = ["content/**", "data/**"]
+SPDX-FileCopyrightText = "Cell Migration Lab"
+SPDX-License-Identifier = "LicenseRef-Ask-First"
+
+# The world map, from world-atlas and i18n-iso-countries (see data/world/README.md).
+[[annotations]]
+path = "data/world/countries-110m.json"
+SPDX-FileCopyrightText = "2013-2019 Michael Bostock"
+SPDX-License-Identifier = "ISC"
+
+[[annotations]]
+path = "data/world/iso-alpha2-to-numeric.json"
+SPDX-FileCopyrightText = "The authors of i18n-iso-countries"
+SPDX-License-Identifier = "MIT"
+
+# The licence and the note that came with the map.
+[[annotations]]
+path = ["data/world/*.txt", "data/world/*.md"]
+SPDX-FileCopyrightText = "2013-2019 Michael Bostock and Cell Migration Lab"
+SPDX-License-Identifier = "ISC"
+
+# Pictures and videos. data/media.yaml has an entry for each one, which also gives the credits on the site.
+[[annotations]]
+path = ["docs/wp-content/**", "docs/assets/media/**", "docs/assets/images/**", "docs/*.ico", "docs/*.png"]
+SPDX-FileCopyrightText = "The people named in data/media.yaml"
+SPDX-License-Identifier = "LicenseRef-See-Media-List"
+
+[[annotations]]
+path = ["docs/assets/fonts/*bodoni-moda*"]
+SPDX-FileCopyrightText = "2020 The Bodoni Moda Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["docs/assets/fonts/*inter*"]
+SPDX-FileCopyrightText = "2016 The Inter Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
