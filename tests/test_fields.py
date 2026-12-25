@@ -23,6 +23,11 @@ class FieldTests(unittest.TestCase):
     def test_the_data_files_pass(self):
         fields.check_fields()
 
+    def test_the_large_picture_may_have_a_description(self):
+        site = load(DATA / "site.yaml")
+        site["hero"]["caption"] = "Cells"
+        self.assertEqual(fields.problems(site, fields.SHAPES["site.yaml"], "site.yaml"), [])
+
     def test_every_field_is_checked(self):
         for name, shape in fields.SHAPES.items():
             data = load(DATA / name)

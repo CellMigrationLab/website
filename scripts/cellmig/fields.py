@@ -29,7 +29,7 @@ SHAPES: dict[str, Any] = {
     },
     "site.yaml": {
         "name": None, "motto": None, "tagline": None, "intro": None, "footer_logo": None,
-        "hero": {"image": None},
+        "hero": {"image": None, "caption": None},
         "bands": [{"image": None, "caption": None}],
         "contact": {"address": None},
         "social": [{"label": None, "icon": None, "url": None}],
