@@ -1,0 +1,4 @@
+The terms of each picture and video are in data/media.yaml.
+
+A smaller or converted copy has the terms of the picture it was made from. A file that is not in that list
+may not be copied, changed or shared elsewhere. The licence of the code does not apply to any of them.
