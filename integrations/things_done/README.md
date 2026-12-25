@@ -32,7 +32,8 @@ joint-paper counts and countries, the public lab roster (stable ids, names, role
 lab, current or alumni), Guillaume's current affiliations, roles and
 education, talks, and grant titles, funder names, programmes and dates
 (never amounts). Records marked `confidentiality: internal` or `confidential`
-are never copied; supervision records, teaching, notes and
+are never copied. Every talk has to carry a mark, because some are given behind closed doors: one without a mark
+stops the sync. Grants are copied only once awarded (`POLICY` and `PUBLIC_GRANT` in `scripts/sync_things_done.py`); supervision records, teaching, notes and
 conflict-of-interest data are never read. Every input file is required: if one is missing the sync fails (and the
 workflow run turns red) instead of quietly leaving part of the site stale. The website never gets access to the private repository: the token
 below only lets things_done *write* to this repository.

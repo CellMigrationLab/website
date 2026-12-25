@@ -3,6 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -14,10 +15,55 @@ class PublicRecordsTests(unittest.TestCase):
         rows = [{"id": "a"}, {"id": "b", "confidentiality": "public"},
                 {"id": "c", "confidentiality": "internal"}, {"id": "d", "confidentiality": "confidential"}]
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "talks.yaml"
+            path = Path(tmp) / "software.yaml"
             path.write_text(yaml.safe_dump({"records": rows}), encoding="utf-8")
             self.assertEqual([r["id"] for r in sync_things_done.public_records(path)], ["a", "b"])
 
+    def read(self, name, rows):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / name
+            path.write_text(yaml.safe_dump({"records": rows}), encoding="utf-8")
+            return sync_things_done.public_records(path)
+
+    def test_a_talk_without_a_mark_stops_the_sync(self):
+        self.assertEqual(self.read("talks.yaml", [{"id": "a", "confidentiality": "public"},
+                                                  {"id": "b", "confidentiality": "internal"}]),
+                         [{"id": "a", "confidentiality": "public"}])
+        with self.assertRaisesRegex(SystemExit, "no `confidentiality`"):
+            self.read("talks.yaml", [{"id": "a", "confidentiality": "public"}, {"id": "b"}])
+
+    def test_an_unknown_mark_or_kind_of_file_stops_the_sync(self):
+        with self.assertRaisesRegex(SystemExit, "unknown `confidentiality`"):
+            self.read("software.yaml", [{"id": "a", "confidentiality": "privat"}])
+        with self.assertRaisesRegex(SystemExit, "no entry in POLICY"):
+            self.read("supervision.yaml", [{"id": "a"}])
+
+
+class GrantTests(unittest.TestCase):
+    def test_only_awarded_grants_and_listed_fields_are_copied(self):
+        rows = [{"title": status, "status": status, "funders": [{"name": "F", "amount": 111}], "amount": 222,
+                 "award_total": 333, "description": "internal order", "new_field": "private", "start_date": "2024"}
+                for status in ("planned", "submitted", "under_review", "rejected", "unsuccessful",
+                               "awarded", "active", "completed")]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger" / "registries" / "grants.yaml"
+            path.parent.mkdir(parents=True)
+            path.write_text(yaml.safe_dump({"records": rows}), encoding="utf-8")
+            with mock.patch.object(sync_things_done, "OUT", Path(tmp)), \
+                    mock.patch.object(sync_things_done, "WRITTEN", set()):
+                sync_things_done.grants(Path(tmp), "2026-12-25")
+            records = yaml.safe_load((Path(tmp) / "grants.yaml").read_text(encoding="utf-8"))["records"]
+        self.assertEqual([r["title"] for r in records], ["awarded", "active", "completed"])
+        self.assertEqual({key for r in records for key in r}, {"title", "status", "start_date", "funders", "current"})
+        self.assertEqual(records[0]["funders"], ["F"])
+
+
+class EndedTests(unittest.TestCase):
+    def test_a_partial_date_lasts_to_the_end_of_its_period(self):
+        for end, over in (("2026", False), ("2026-12", False), ("2026-12-25", False), ("2026-12-24", True),
+                          ("2026-11", True), ("2025", True), (2025, True), (None, False)):
+            self.assertEqual(sync_things_done.ended({"end_date": end}, "2026-12-25"), over, end)
+        self.assertFalse(sync_things_done.ended({}, "2026-12-25"))
 
 
 class CleanTextTests(unittest.TestCase):
