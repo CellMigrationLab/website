@@ -101,6 +101,7 @@ The message names the file. The common ones:
 | --- | --- |
 | `data/featured.yaml: give these featured papers an area` | add `area:` for the new paper |
 | `data/site.yaml funding` / `programmes` / `affiliations`: add an entry | add the logo entry for the new funder, programme or affiliation |
+| ``unknown field `…` `` | correct the spelling, or remove the field; the message lists the ones allowed |
 | `data/media.yaml: no rights entry for …` (or `add an entry … for`) | add the image's rights entry |
 | `not corresponding-author papers in the ledger` | remove the entry from `data/featured.yaml` (or fix the ledger) |
 | `no one with this id in the things_done roster` | a file in `data/members/` or `data/photos/` has a wrong or old id: rename or delete it |

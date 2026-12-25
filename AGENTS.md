@@ -1,0 +1,36 @@
+# Instructions for coding agents
+
+The website of the Cell Migration Lab, https://cellmig.org. Read [README.md](README.md) for where each
+page comes from and [MAINTAINING.md](MAINTAINING.md) for what happens automatically.
+
+## Where each fact lives
+
+| What | Where |
+| --- | --- |
+| Papers, people, roles, grants, software, datasets | the private things_done ledger. `data/things_done/` is a copy made by an Action: never edit it here |
+| Pictures, texts, logos, talks, research themes | `data/*.yaml`, `data/members/`, `data/photos/`, `content/*.md` |
+| Rights and creators of every image | `data/media.yaml` |
+| The fields a data file may have | `scripts/cellmig/fields.py`, and the module that reads the file |
+| Pages in `docs/` listed in `GENERATED` (`scripts/cellmig/config.py`) | made by the build: never edit them |
+
+## Rules
+
+- Never invent a fact, a caption, a credit or a licence. When it is not known, ask, or leave it out. An image whose
+  rights are not established is `rights: unknown`.
+- A wrong fact about a paper, a person or a grant is corrected in things_done, not here. Tell the owner what to change.
+- This repository is public. Do not add private notes, unpublished results, or an e-mail address or photograph of a
+  person who has not agreed to it.
+- When the build stops, correct the data or ask. Do not loosen a check or a test to make it pass.
+- A new field needs three changes: the code that shows it, the allowed fields, and a test.
+- Keep page addresses (`slug`) as they are: other sites link to them.
+- Work on a branch and open a pull request. Merging to `main` publishes the site.
+
+## Before you say it is done
+
+```bash
+PYTHONPATH=scripts python -m unittest discover -s tests
+python scripts/build_pages.py
+zensical build --strict
+```
+
+Look at the changed pages, also on a narrow screen. Say what you changed and what you could not verify.

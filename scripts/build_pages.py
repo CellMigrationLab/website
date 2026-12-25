@@ -36,6 +36,7 @@ import shutil
 
 from cellmig.config import DATA, DOCS, GENERATED, load
 from cellmig.featured import load_featured
+from cellmig.fields import check_fields
 from cellmig.ledger import Ledger, affiliation_list, support_list
 from cellmig.llms import write_llms
 from cellmig.outputs import build_outputs
@@ -71,6 +72,7 @@ def clean() -> None:
 
 def main() -> None:
     """Build every generated page from data/."""
+    check_fields()
     clean()
     site = load(DATA / "site.yaml")
     ledger = Ledger()
