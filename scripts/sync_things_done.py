@@ -28,8 +28,9 @@ abstract, links, whether Guillaume is corresponding author, descriptions,
 co-author countries, the public lab roster: names, roles in the lab and
 current/alumni, Guillaume's current affiliations, roles and education, talks,
 and grant titles, funder names, programmes and dates
-without amounts). Records marked `confidentiality: internal` or
-`confidential` are never copied; POLICY below says which kinds of record must
+without amounts). Records marked `confidentiality: confidential` are never
+copied, and `internal` ones only for talks, where it says that the talk was
+given internally and not that it is secret; POLICY below says which kinds of record must
 carry a mark. Grants are copied only once awarded. Supervision records, teaching, notes and
 conflict-of-interest data are never read. Every input is required: a
 missing file or field stops the sync rather than leaving part of the website
@@ -118,14 +119,17 @@ POLICY = {
     "editorial_roles": PUBLIC_BY_NATURE,
     "service_and_leadership": PUBLIC_BY_NATURE,
     "grants": PUBLIC_BY_NATURE,         # only once awarded: see PUBLIC_GRANT
-    "talks": NEEDS_A_MARK,              # some are given behind closed doors
+    "talks": NEEDS_A_MARK,              # internal ones are shown too: see SHOWN
 }
 CONFIDENTIALITY = ("public", "internal", "confidential")
+# The marks that may be published. An internal talk was given internally; it is not a secret.
+SHOWN = {"talks": ("public", "internal")}
 
 
 def public_records(path: Path) -> list[dict]:
     """The records of a ledger file that may be published, by the policy of
-    that kind of record. Internal and confidential ones are never copied. A
+    that kind of record. Confidential ones are never copied, and internal ones
+    only where SHOWN allows it. A
     record that should be marked and is not, or an unknown mark, stops the
     sync: the website then keeps its current data."""
     kind = "publications" if path.parent.name == "publications" else path.stem
@@ -139,7 +143,7 @@ def public_records(path: Path) -> list[dict]:
                              "Say public, internal or confidential in things_done.")
         if mark is not None and mark not in CONFIDENTIALITY:
             raise SystemExit(f"sync_things_done: unknown `confidentiality` in {path.parent.name}/{path.name}")
-    return [r for r in records if r.get("confidentiality") in (None, "public")]
+    return [r for r in records if r.get("confidentiality") in (None, *SHOWN.get(kind, ("public",)))]
 
 
 def pick(record: dict, fields: tuple[str, ...]) -> dict:

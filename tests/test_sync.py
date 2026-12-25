@@ -11,7 +11,7 @@ import sync_things_done
 
 
 class PublicRecordsTests(unittest.TestCase):
-    def test_internal_and_confidential_records_are_never_copied(self):
+    def test_internal_and_confidential_records_are_not_copied(self):
         rows = [{"id": "a"}, {"id": "b", "confidentiality": "public"},
                 {"id": "c", "confidentiality": "internal"}, {"id": "d", "confidentiality": "confidential"}]
         with tempfile.TemporaryDirectory() as tmp:
@@ -27,10 +27,14 @@ class PublicRecordsTests(unittest.TestCase):
 
     def test_a_talk_without_a_mark_stops_the_sync(self):
         self.assertEqual(self.read("talks.yaml", [{"id": "a", "confidentiality": "public"},
-                                                  {"id": "b", "confidentiality": "internal"}]),
+                                                  {"id": "b", "confidentiality": "confidential"}]),
                          [{"id": "a", "confidentiality": "public"}])
         with self.assertRaisesRegex(SystemExit, "no `confidentiality`"):
             self.read("talks.yaml", [{"id": "a", "confidentiality": "public"}, {"id": "b"}])
+
+    def test_an_internal_talk_is_shown_and_a_confidential_one_is_not(self):
+        rows = [{"id": mark, "confidentiality": mark} for mark in ("public", "internal", "confidential")]
+        self.assertEqual([r["id"] for r in self.read("talks.yaml", rows)], ["public", "internal"])
 
     def test_an_unknown_mark_or_kind_of_file_stops_the_sync(self):
         with self.assertRaisesRegex(SystemExit, "unknown `confidentiality`"):
