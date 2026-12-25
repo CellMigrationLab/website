@@ -39,8 +39,9 @@ Lab members can send a photo and links with the *Lab member profile* form. Anybo
 - Anybody can send the form in the name of somebody else. Before you add a photo, a link or an address, ask the maintainer
   to confirm who sent it.
 - The form does not ask who owns the photo. Ask, and record the answer in `data/media.yaml`, with the path
-  `assets/images/members/<id>.jpg`: the build copies the photo there from `data/photos/`. When you replace a photo, also
-  correct `photo:` in `data/members/<id>.yaml` and the old entry in `data/media.yaml`.
+  `assets/images/members/<id>` and the same ending as the file in `data/photos/` (`.jpg`, `.png`): the build copies the
+  photo there. When you replace a photo, also delete `photo:` from `data/members/<id>.yaml`, and replace the old entry in
+  `data/media.yaml`.
 
 ## What comes from the ledger
 
