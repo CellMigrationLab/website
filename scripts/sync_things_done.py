@@ -28,8 +28,10 @@ abstract, links, whether Guillaume is corresponding author, descriptions,
 co-author countries, the public lab roster: names, roles in the lab and
 current/alumni, Guillaume's current affiliations, roles and education, talks,
 and grant titles, funder names, programmes and dates
-without amounts). Records marked `confidentiality: internal` or
-`confidential` are never copied. Supervision records, teaching, notes and
+without amounts). Records marked `confidentiality: confidential` are never
+copied, and `internal` ones only for talks, where it says that the talk was
+given internally and not that it is secret; POLICY below says which kinds of record must
+carry a mark. Grants are copied only once awarded. Supervision records, teaching, notes and
 conflict-of-interest data are never read. Every input is required: a
 missing file or field stops the sync rather than leaving part of the website
 stale without anyone noticing. "Current" (affiliations, roles, grants) is
@@ -102,13 +104,46 @@ def clean_text(value: str, abstract: bool = False) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
-PUBLIC = (None, "public")   # ledger `confidentiality`: absent or public may be copied
+# Who decides whether a record may be published. A ledger file that is not
+# listed here cannot be copied: add it on purpose.
+PUBLIC_BY_NATURE = "public by nature"   # published unless marked internal or confidential
+NEEDS_A_MARK = "needs a mark"           # must say `confidentiality`; without it the sync stops
+POLICY = {
+    "publications": PUBLIC_BY_NATURE,
+    "software": PUBLIC_BY_NATURE,
+    "datasets": PUBLIC_BY_NATURE,
+    "lab_members": PUBLIC_BY_NATURE,
+    "affiliations": PUBLIC_BY_NATURE,
+    "education": PUBLIC_BY_NATURE,
+    "appointments": PUBLIC_BY_NATURE,
+    "editorial_roles": PUBLIC_BY_NATURE,
+    "service_and_leadership": PUBLIC_BY_NATURE,
+    "grants": PUBLIC_BY_NATURE,         # only once awarded: see PUBLIC_GRANT
+    "talks": NEEDS_A_MARK,              # internal ones are shown too: see SHOWN
+}
+CONFIDENTIALITY = ("public", "internal", "confidential")
+# The marks that may be published. An internal talk was given internally; it is not a secret.
+SHOWN = {"talks": ("public", "internal")}
 
 
 def public_records(path: Path) -> list[dict]:
-    """The records of a ledger file that may be published: those marked
-    `confidentiality: internal` or `confidential` are never copied."""
-    return [r for r in load(path)["records"] if r.get("confidentiality") in PUBLIC]
+    """The records of a ledger file that may be published, by the policy of
+    that kind of record. Confidential ones are never copied, and internal ones
+    only where SHOWN allows it. A
+    record that should be marked and is not, or an unknown mark, stops the
+    sync: the website then keeps its current data."""
+    kind = "publications" if path.parent.name == "publications" else path.stem
+    if kind not in POLICY:
+        raise SystemExit(f"sync_things_done: {path.name} has no entry in POLICY, so it cannot be published")
+    records = load(path)["records"]
+    for r in records:
+        mark = r.get("confidentiality")
+        if mark is None and POLICY[kind] == NEEDS_A_MARK:
+            raise SystemExit(f"sync_things_done: a record in {path.parent.name}/{path.name} has no `confidentiality`. "
+                             "Say public, internal or confidential in things_done.")
+        if mark is not None and mark not in CONFIDENTIALITY:
+            raise SystemExit(f"sync_things_done: unknown `confidentiality` in {path.parent.name}/{path.name}")
+    return [r for r in records if r.get("confidentiality") in (None, *SHOWN.get(kind, ("public",)))]
 
 
 def hidden_dois(ledger: Path) -> set[str]:
@@ -217,8 +252,10 @@ def affiliations(ledger: Path, today: str) -> None:
 
 
 def ended(record: dict, today: str) -> bool:
-    """Whether a record's (optional) end date has passed."""
-    return "end_date" in record and str(record["end_date"]) < today
+    """Whether a record's (optional) end date has passed. A date without a day
+    or month lasts to the end of that month or year (`2026` ends on 31 December)."""
+    end = str(record.get("end_date") or "")
+    return bool(end) and end < today[:len(end)]
 
 
 def current(records: list[dict], today: str) -> list[dict]:
@@ -258,6 +295,7 @@ def activities(ledger: Path, kind: str, fields: tuple[str, ...]) -> None:
 
 
 CURRENT_GRANT = ("active", "awarded")
+PUBLIC_GRANT = (*CURRENT_GRANT, "completed")   # applications and rejections stay private
 
 
 def grants(ledger: Path, today: str) -> None:
@@ -269,6 +307,8 @@ def grants(ledger: Path, today: str) -> None:
     fields = ("title", "program", "program_cofunders", "status", "start_date", "end_date")
     records = []
     for r in public_records(ledger / "ledger" / "registries" / "grants.yaml"):
+        if r["status"] not in PUBLIC_GRANT:
+            continue
         item = pick(r, fields)
         item["funders"] = [f["name"] for f in r["funders"]]
         item["current"] = r["status"] in CURRENT_GRANT and not ended(r, today)
