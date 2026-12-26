@@ -111,6 +111,21 @@ def public_records(path: Path) -> list[dict]:
     return [r for r in load(path)["records"] if r.get("confidentiality") in PUBLIC]
 
 
+def hidden_dois(ledger: Path) -> set[str]:
+    """The DOIs of the publications that may not be published, in lower case."""
+    hidden = set()
+    for path in sorted((ledger / "ledger" / "publications").glob("[0-9]*.yaml")):
+        shown = {str(r["doi"]).lower() for r in public_records(path)}
+        hidden |= {str(r["doi"]).lower() for r in load(path)["records"]} - shown
+    return hidden
+
+
+def without(record: dict, field: str, hidden: set[str]) -> dict:
+    """The record, with the hidden papers taken out of a list of DOIs."""
+    dois = [doi for doi in record.get(field) or [] if str(doi).lower() not in hidden]
+    return {k: v for k, v in {**record, field: dois}.items() if k != field or v}
+
+
 def pick(record: dict, fields: tuple[str, ...]) -> dict:
     """The listed fields of a record, leaving out empty ones."""
     return {k: record[k] for k in fields if record.get(k) not in (None, "", [])}
@@ -133,10 +148,11 @@ def publications(ledger: Path) -> None:
     """Publications, with preprint <-> journal links from the crosswalk report."""
     pub_dir = ledger / "ledger" / "publications"
     overrides = load(pub_dir / "display_overrides.yaml").get("overrides") or {}
+    hidden = hidden_dois(ledger)
     records = []
     for path in sorted(pub_dir.glob("[0-9]*.yaml")):
         for rec in public_records(path):   # doi and title are required by the ledger schema
-            item = pick(rec, PUBLICATION_FIELDS)
+            item = without(pick(rec, PUBLICATION_FIELDS), "related_dois", hidden)
             if (overrides.get(rec["doi"]) or {}).get("force_preprint_bucket"):
                 item["standalone"] = True   # listed on its own even when a journal version exists
             item["title"] = clean_text(item["title"])
@@ -154,6 +170,8 @@ def publications(ledger: Path) -> None:
     pairs = 0
     for match in crosswalk["matched_pairs"]:
         ev = match["evidence"]
+        if {str(ev["preprint_doi"]).lower(), str(ev["published_doi"]).lower()} & hidden:
+            continue
         a = by_doi.get(str(ev["preprint_doi"]).lower())
         b = by_doi.get(str(ev["published_doi"]).lower())
         if not (a and b):
@@ -171,7 +189,9 @@ def publications(ledger: Path) -> None:
 
 def registry(ledger: Path, name: str, fields: tuple[str, ...]) -> None:
     """A registry (software or datasets), newest first."""
-    out = [pick(r, fields) for r in public_records(ledger / "ledger" / "registries" / f"{name}.yaml")]
+    hidden = hidden_dois(ledger)
+    out = [without(pick(r, fields), "related_publication_dois", hidden)
+           for r in public_records(ledger / "ledger" / "registries" / f"{name}.yaml")]
     out.sort(key=lambda r: (-int(str(r.get("start_date") or "0")[:4] or 0), r["title"].casefold()))
     dump(name, {"records": out}, f"ledger/registries/{name}.yaml")
     print(f"{name}: {len(out)} records")
@@ -263,7 +283,10 @@ def preprint_lag(ledger: Path) -> None:
     if not data.get("summary"):
         raise SystemExit("sync_things_done: preprint_lag.json has no summary; "
                          "re-run 'Analyze Preprint-to-Publication Lag' in things_done")
-    pairs = [pick(p, LAG_FIELDS) for p in data["pairs"] if "gap_days" in p]   # unresolved pairs have no gap
+    hidden = hidden_dois(ledger)
+    pairs = [pick(p, LAG_FIELDS) for p in data["pairs"]
+             if "gap_days" in p   # unresolved pairs have no gap
+             and not {str(p["preprint_doi"]).lower(), str(p["published_doi"]).lower()} & hidden]
     summary = {k: data["summary"][k] for k in ("pairs", "median_months")}
     dump("preprint_lag", {"summary": summary, "pairs": pairs},
          f"{REPORTS}/preprint_lag.json")
