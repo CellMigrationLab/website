@@ -166,6 +166,10 @@ overrides/ (layout), docs/assets/ (CSS, JS, fonts) ───┘
 
 ## Licence and credits
 
+`REUSE.toml` lists who owns each file and how others may use it, and
+`python scripts/check_licences.py` stops the build when a file is missing from it.
+For pictures and videos it points to `data/media.yaml`.
+
 - **Code** (scripts, templates, style sheets): MIT, see `LICENSE`.
 - **Images and videos are not covered by the MIT licence.** Their rights are
   recorded one file at a time in `data/media.yaml` (lab/personal work with its
@@ -176,3 +180,4 @@ overrides/ (layout), docs/assets/ (CSS, JS, fonts) ───┘
 - **Fonts:** [Inter](https://github.com/rsms/inter) and
   [Bodoni Moda](https://github.com/indestructible-type/Bodoni), SIL Open Font
   License, self-hosted (no requests to Google).
+- **Text and records** (`content/`, `data/`): not decided yet, so please ask first.
